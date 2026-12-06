@@ -22,3 +22,17 @@ Thumbs.db
 
 
 
+# Virtual Environments
+.venv/
+venv/
+tf_env/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment Variables
+.env
