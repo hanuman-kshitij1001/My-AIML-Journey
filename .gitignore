@@ -36,3 +36,31 @@ __pycache__/
 
 # Environment Variables
 .env
+
+# Virtual Environments
+.venv/
+venv/
+*.venv/
+env/
+tf_env/
+RestAPI_venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment Variables
+.env
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
