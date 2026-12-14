@@ -4,8 +4,8 @@ import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-train = pd.read_csv("08_EDA/DatSets/train.csv")
-test = pd.read_csv("08_EDA/DatSets/test.csv")
+train = pd.read_csv("08_EDA/Datasets/train.csv")
+test = pd.read_csv("08_EDA/Datasets/test.csv")
 
 print(train.head())
 print(test.head())
