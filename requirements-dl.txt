@@ -1,5 +1,5 @@
 # Deep Learning dependencies (TensorFlow / Keras stack)
-# Tested with Python 3.12 (.venv); global Python is 3.14.6
+# Python 3.12 recommended; versions pinned from a local Python 3.12 environment.
 # Install: pip install -r requirements-dl.txt
 # Note: PyTorch is used only in Other_Activity/01_CheckingForGPU.ipynb and must be
 # installed separately from https://pytorch.org/ to match your CUDA version.
