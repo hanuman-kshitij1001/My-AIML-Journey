@@ -1,7 +1,23 @@
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-jupyter
-notebook
+# Core foundations, classic Machine Learning, and Jupyter notebook stack
+# Tested with Python 3.12 (.venv); global Python is 3.14.6 (note: ydata-profiling==4.18.4 requires Python <3.14)
+# Install: pip install -r requirements.txt
+
+beautifulsoup4==4.15.0
+dtreeviz==2.3.2
+graphviz==0.21
+imbalanced-learn  # version unknown
+ipykernel==7.3.0
+ipython==9.16.1
+matplotlib==3.11.2
+mlxtend==0.25.0
+notebook==7.6.2
+numpy==2.3.5
+pandas==2.3.3
+plotly==6.8.0
+requests==2.34.2
+scikit-learn==1.9.0
+scipy==1.16.3
+seaborn==0.13.2
+statsmodels==0.15.0
+xgboost==3.3.0
+ydata-profiling==4.18.4
