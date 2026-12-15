@@ -98,7 +98,7 @@ The goal isn't to look impressive — it's to build a **traceable record of grow
 </details>
 
 <details>
-<summary><b>➗ Mathematics for Machine Learning</b></summary>
+<summary><b>➗ Mathematics.. for Machine Learning</b></summary>
 
 - Linear Algebra (vectors, matrices, transformations)
 - Probability & Statistics (distributions, hypothesis testing)
