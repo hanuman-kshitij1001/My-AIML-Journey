@@ -1,31 +1,10 @@
-@"
 # Virtual Environments
 .venv/
 venv/
-*.venv/
 env/
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Jupyter checkpoints
-.ipynb_checkpoints/
-
-# VS Code settings
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
-"@ | Set-Content -Path ".gitignore" -Encoding UTF8"
-
-
-
-# Virtual Environments
-.venv/
-venv/
 tf_env/
+RestAPI_venv/
+*.venv/
 
 # Python Cache
 __pycache__/
@@ -34,32 +13,20 @@ __pycache__/
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# Environment Variables
+# Environment Variables / Secrets
 .env
+.env.*
+!.env.example
 
-# Virtual Environments
-.venv/
-venv/
-*.venv/
-env/
-tf_env/
-RestAPI_venv/
-
-# Python Cache
-__pycache__/
-*.pyc
-
-
-
-# Environment Variables
-.env
-
-# VS Code settings
+# Editors & OS
 .vscode/
-
-# OS files
+.idea/
 .DS_Store
 Thumbs.db
 
-# IDE
-.idea/
+# Keras Tuner Cache
+untitled_project/
+
+# Local Backup Lists
+requirements-backup-before-torch.txt
+pip-list-backup-before-torch.txt

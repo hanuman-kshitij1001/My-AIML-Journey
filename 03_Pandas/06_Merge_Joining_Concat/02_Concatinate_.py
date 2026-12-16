@@ -3,8 +3,8 @@
 # Chalo jase hamare pass nov aur dec ka data hai Chalo haam usse Concat kar dete hai 
 import pandas as pd
 import numpy as np
-nov = pd.read_csv("03_Pandas/06_Marg_joining_Conct_/All Data Sets/04_Data_Set_reg-month1.csv")
-dec = pd.read_csv("03_Pandas/06_Marg_joining_Conct_/All Data Sets/05_Data_Set_reg-month2.csv")
+nov = pd.read_csv("03_Pandas/06_Merge_Joining_Concat/All Data Sets/04_Data_Set_reg-month1.csv")
+dec = pd.read_csv("03_Pandas/06_Merge_Joining_Concat/All Data Sets/05_Data_Set_reg-month2.csv")
 
 df = pd.concat([nov,dec])
 

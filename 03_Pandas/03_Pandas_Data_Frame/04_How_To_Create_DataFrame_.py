@@ -39,7 +39,7 @@ df = pd.DataFrame(student_dict)
 print(df)
 
 # Ab Haam Read csv Se karne wale hai theek hai na 
-movies = pd.read_csv("03_Pandas/03_Pandas_Data_Frame_.py/02_Data_set_IPL_.csv")
+movies = pd.read_csv("03_Pandas/03_Pandas_Data_Frame/02_Data_set_IPL_.csv")
 print(movies)
-ipl = pd.read_csv("03_Pandas/03_Pandas_Data_Frame_.py/03_Data_Set_movies_.csv")
+ipl = pd.read_csv("03_Pandas/03_Pandas_Data_Frame/03_Data_Set_movies_.csv")
 print(ipl)

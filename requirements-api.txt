@@ -1,0 +1,9 @@
+# FastAPI learning notes dependencies
+# Versions taken from a separate local FastAPI environment (Python 3.14).
+# Notes in Learning_FastAPI_Concepts are plain FastAPI/Pydantic examples (not tested on other versions).
+# Install: pip install -r requirements-api.txt
+
+click==8.5.1
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn==0.56.0
