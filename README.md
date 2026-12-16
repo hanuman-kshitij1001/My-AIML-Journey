@@ -211,11 +211,12 @@ python -m venv .venv
 pip install -r requirements.txt        # foundations and classic ML
 pip install -r requirements-dl.txt     # deep learning (also installs requirements.txt)
 pip install -r requirements-api.txt    # FastAPI notes
+pip install -r requirements-profiling.txt  # only in a separate venv (see notes)
 jupyter notebook
 ```
 
 Notes:
-- `imbalanced-learn` is not pinned yet; I will pin it after a clean-environment test.
+- `ydata-profiling` (used only in `10_Machine-Learning/22_Pandas_Profiling`) is not in `requirements.txt` because it needs matplotlib 3.10 or older while `mlxtend` needs a newer one; install it in a separate virtual environment from `requirements-profiling.txt`.
 - The `graphviz` Python package needs the Graphviz system binary installed.
 - PyTorch is only used in `Other_Activity/01_CheckingForGPU.ipynb`; install it separately from pytorch.org to match your CUDA version.
 - Notebooks that call the TMDB API contain a `YOUR_TMDB_API_KEY` placeholder, and the script `02_Connect_with_api_.py` reads the key from the `TMDB_API_KEY` environment variable.
