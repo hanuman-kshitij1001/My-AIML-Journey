@@ -1,0 +1,7 @@
+# Optional profiling dependency (used only in 10_Machine-Learning/22_Pandas_Profiling)
+# Conflicts with the matplotlib pin in requirements.txt (brings matplotlib==3.10.0,
+# whereas mlxtend requires matplotlib>=3.10.8), so install in a SEPARATE virtual
+# environment, not in the main .venv.
+# Install: pip install -r requirements-profiling.txt
+
+ydata-profiling==4.18.4

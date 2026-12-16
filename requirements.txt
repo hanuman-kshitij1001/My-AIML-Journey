@@ -1,15 +1,14 @@
 # Core foundations, classic Machine Learning, and Jupyter notebook stack
 # Python 3.12 recommended (ydata-profiling does not support Python 3.14 yet).
-# Versions below were pinned from a local Python 3.12 environment, except plotly,
-# xgboost, dtreeviz, and graphviz, which were pinned from a separate local environment
-# and have not been re-tested together with the rest.
+# ydata-profiling is not included because it requires matplotlib<=3.10, which conflicts with mlxtend; see requirements-profiling.txt.
+# These versions were installed together in a clean Python 3.12 virtual environment and pip check passed (2026-12-16).
 # Note: the graphviz Python package also requires the Graphviz system binary installed.
 # Install: pip install -r requirements.txt
 
 beautifulsoup4==4.15.0
 dtreeviz==2.3.2
 graphviz==0.21
-imbalanced-learn  # not pinned yet; will be pinned after a clean-environment test
+imbalanced-learn==0.14.2
 ipykernel==7.3.0
 ipython==9.16.1
 matplotlib==3.11.2
@@ -24,4 +23,3 @@ scipy==1.16.3
 seaborn==0.13.2
 statsmodels==0.15.0
 xgboost==3.3.0
-ydata-profiling==4.18.4
