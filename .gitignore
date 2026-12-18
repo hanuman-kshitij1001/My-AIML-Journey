@@ -30,3 +30,8 @@ untitled_project/
 # Local Backup Lists
 requirements-backup-before-torch.txt
 pip-list-backup-before-torch.txt
+
+
+
+# Cat vs Dog Dataset
+**/Cat_Dog_Dataset/
