@@ -128,3 +128,27 @@ def create_rag_folders():
 
 if __name__ == "__main__":
     create_rag_folders()
+
+
+
+from pathlib import Path
+
+# Your script is already inside the RAG folder
+RAG_ROOT = Path(__file__).resolve().parent
+
+def add_gitkeep_files():
+    count = 0
+
+    for folder in RAG_ROOT.rglob("*"):
+        if folder.is_dir():
+            gitkeep = folder / ".gitkeep"
+
+            if not gitkeep.exists():
+                gitkeep.touch()
+                count += 1
+
+    print(f"Created {count} .gitkeep files successfully!")
+
+
+if __name__ == "__main__":
+    add_gitkeep_files()
