@@ -1,0 +1,99 @@
+# Transformer Model in Large Language Models (LLMs)
+
+This note explains the Transformer model as used in modern Large Language Models (LLMs), covering why it matters, its core building blocks, and how it processes text.
+
+---
+
+## 1. Big picture - why Transformers matter
+- Transformers are the core architecture behind most modern LLMs (GPT, BERT, PaLM, LLaMA, etc.).
+- They replaced recurrent and convolutional models because they handle long-range context better and allow massive parallel training on GPUs.
+- The main innovation: self-attention, which lets the model weigh relationships among all tokens in a sequence simultaneously.
+
+---
+
+## 2. Core building blocks
+A Transformer layer consists of a few repeating parts:
+
+1. Multi-Head Self-Attention
+   - Computes attention scores between every pair of tokens.
+   - Produces a weighted sum of token representations so each token can "look at" other relevant tokens in the context.
+   - Multi-head: runs several attention computations in parallel, each with different learned projections, to capture different types of relationships (syntax, semantics, coreference, etc.).
+
+2. Feed-Forward Network (FFN)
+   - A small neural network applied independently to each position.
+   - Typically two linear layers with an activation (e.g., GELU) in between.
+
+3. Residual Connections and Layer Normalization
+   - **Residual connections (skip connections):** add the input of a sub-layer directly to its output to help gradients flow smoothly during backpropagation and prevent vanishing gradients.
+   - **Layer Normalization (LayerNorm / RMSNorm):** normalizes activations across the feature dimension for each token to stabilize and speed up training.
+
+4. Positional Encoding (or RoPE)
+   - Since self-attention has no built-in sense of token order, positional information is added to token embeddings (using sinusoidal encodings, learned embeddings, or Rotary Position Embeddings in modern LLMs).
+
+---
+
+## 3. Types of Transformer architectures
+- **Encoder-only (e.g., BERT):** Bidirectional attention; great for understanding, classification, and embeddings.
+- **Decoder-only (e.g., GPT, LLaMA):** Causal (masked) self-attention where each token only attends to previous tokens; the standard for modern generative LLMs.
+- **Encoder-Decoder (e.g., T5, original Transformer):** Encodes input text and generates output text; useful for translation and summarization.
+
+
+# Transformer Model in Large Language Models (LLMs)
+
+This note explains the Transformer model as used in modern Large Language Models (LLMs), covering why it matters, its core building blocks, architecture variants, training objectives, tokenization, and scaling challenges.
+
+---
+
+## 1. Big picture - why Transformers matter
+- Transformers are the core architecture behind most modern LLMs (GPT, BERT, PaLM, LLaMA, etc.).
+- They replaced recurrent and convolutional models because they handle long-range context better and allow massive parallel training on GPUs.
+- The main innovation: self-attention, which lets the model weigh relationships among all tokens in a sequence simultaneously.
+
+---
+
+## 2. Core building blocks
+A Transformer layer consists of a few repeating parts:
+
+1. Multi-Head Self-Attention
+   - Computes attention scores between every pair of tokens.
+   - Produces a weighted sum of token representations so each token can "look at" other relevant tokens in the context.
+   - Multi-head: runs several attention computations in parallel, each with different learned projections, to capture different types of relationships (syntax, semantics, coreference, etc.).
+
+2. Feed-Forward Network (FFN)
+   - A small neural network applied independently to each position.
+   - Typically two linear layers with an activation (e.g., GELU or SwiGLU) in between.
+
+3. Residual Connections and Layer Normalization
+   - Residual connections (skip connections) add sub-layer inputs to outputs to stabilize gradient flow.
+   - Layer Normalization (LayerNorm / RMSNorm) normalizes activations for stable, faster training.
+
+4. Positional Encoding / RoPE
+   - Injects token order information since attention itself is permutation-equivariant.
+
+---
+
+## 3. Complexity & scaling challenge
+- Complexity: O(n^2) in sequence length n (a key scaling challenge) for both compute and KV-cache memory during long-context inference.
+- Common mitigations: FlashAttention, Grouped-Query Attention (GQA), sliding window attention, and state-space/hybrid architectures.
+
+---
+
+## 4. Encoder vs Decoder vs Decoder-only
+- Encoder-only (e.g., BERT) — good for understanding tasks (masked language modeling, classification, embeddings) with bidirectional attention.
+- Encoder-Decoder (e.g., original Transformer for translation) — encoder processes source context and decoder generates target tokens with cross-attention.
+- Decoder-only (e.g., GPT) — autoregressive generation where each token attends only to previous (causal) tokens.
+
+---
+
+## 5. Training objectives
+- Autoregressive / Next-Token Prediction: model learns to predict the next token given prior context (standard for GPT/LLaMA pretraining).
+- Masked Language Modeling (MLM): randomly mask tokens and predict them (BERT-style).
+- Fine-tuning tasks: classification, QA, summarization, extraction, etc.
+- Instruction tuning & RLHF: specialized fine-tuning using human feedback (or DPO/GRPO) to align model behavior and helpfulness.
+
+---
+
+## 6. Tokenization and embeddings
+- Input text is split into tokens (subwords like Byte-Pair Encoding [BPE], WordPiece, or SentencePiece).
+- Each token maps to an embedding vector (plus positional representation).
+- For LLMs, vocabulary size and tokenization quality affect performance, multilingual coverage, and inference efficiency.
