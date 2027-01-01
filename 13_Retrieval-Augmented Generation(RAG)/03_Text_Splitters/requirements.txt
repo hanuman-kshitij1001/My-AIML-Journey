@@ -1,0 +1,19 @@
+
+# Core LangChain packages
+
+langchain
+langchain-core
+langchain-text-splitters
+langchain-experimental
+
+# OpenAI integration (for models and embeddings)
+langchain-openai
+
+# Token counting for text splitters
+tiktoken
+
+# Kernel for Jupyter notebooks
+ipykernel
+
+# Colored text in terminal
+termcolor
